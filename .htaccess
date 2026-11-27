@@ -1,0 +1,7 @@
+ErrorDocument 404 /GEDEL/excel/MSG404.html
+Options -Indexes
+
+# Ne jamais servir les fichiers de configuration ni le dump SQL
+<FilesMatch "^(db_config|mysql_compat)\.php$">
+    Require all denied
+</FilesMatch>

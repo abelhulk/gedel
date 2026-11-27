@@ -1,0 +1,102 @@
+<style type="text/css">
+			input[type="button"]{
+				padding: 7px 15px;
+				background-color: #4497e6;
+				color: #fff;
+				font-size: 15px;
+				font-weight: bold;
+				border-radius: 2px;
+				border: solid 1px #4497e6;
+				white-space: nowrap;
+				text-decoration: none;
+		}
+
+	#truereponse{
+	margin:auto;
+	min-height:25px;
+	padding:5px;
+	padding-top:10px;
+	color:green;
+	position:fixed;
+	background:#DDF9F9;
+	border: 1px solid #bebebe;
+	-moz-box-shadow: -1px 1px 1px rgba(0,0,0,.2);
+	-webkit-box-shadow: 0 2px 4px rgba(0,0,0,.2);
+	box-shadow: 0 2px 4px rgba(0,0,0,.2);
+	z-index:501;
+	}
+	#falsereponse{
+	text-align:center;
+	width:500px;
+	margin:auto;
+	min-height:25px;
+	padding:5px;
+	padding-top:10px;
+	color:black;
+	position:fixed;
+	left:25%;
+	background:maroon;
+	border: 1px solid #bebebe;
+	-moz-box-shadow: -1px 1px 1px rgba(0,0,0,.2);
+	-webkit-box-shadow: 0 2px 4px rgba(0,0,0,.2);
+	box-shadow: 0 2px 4px rgba(0,0,0,.2);
+	z-index:501;
+	}
+	#cotanctBox{
+	text-align:center;
+	width:500px;
+	margin:auto;
+	min-height:25px;
+	padding:5px;
+	padding-top:10px;
+	color:black;
+	position:fixed;
+	left:25%;
+	background:blue;
+	border: 1px solid #bebebe;
+	-moz-box-shadow: -1px 1px 1px rgba(0,0,0,.2);
+	-webkit-box-shadow: 0 2px 4px rgba(0,0,0,.2);
+	box-shadow: 0 2px 4px rgba(0,0,0,.2);
+	z-index:501;
+	}
+		
+	#confirmBox{
+	text-align:center;
+	width:500px;
+	margin:auto;
+	min-height:25px;
+	padding:5px;
+	padding-top:10px;
+	color:black;
+	position:fixed;
+	left:25%;
+	background:blue;
+	border: 1px solid #bebebe;
+	border-radius: 20px;
+	-moz-box-shadow: -1px 1px 1px rgba(0,0,0,.2);
+	-webkit-box-shadow: 0 2px 4px rgba(0,0,0,.2);
+	box-shadow: 0 2px 4px rgba(0,0,0,.2);
+	z-index:501;
+	}	
+	.editBox{
+	text-align:center;
+	width:500px;
+	margin:auto;
+	min-height:25px;
+	padding:5px;
+	padding-top:10px;
+	color:black;
+	position:fixed;
+	background:#DDF9F9;
+	border: 1px solid #bebebe;
+	border-radius: 10px;
+	-moz-box-shadow: -1px 1px 1px rgba(0,0,0,.2);
+	-webkit-box-shadow: 0 2px 4px rgba(0,0,0,.2);
+	box-shadow: 0 2px 4px rgba(0,0,0,.2);
+	z-index:501;
+	}
+
+	label{
+		cursor:pointer;
+	}
+</style>
