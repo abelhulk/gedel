@@ -101,7 +101,7 @@ function sizeOfText( $texte, $largeur )
 			$texte = substr( $texte, $pos+1 );
 		}
 		$length = floor( $this->GetStringWidth( $ligne ) );
-		$res = 1 + floor( $length / $largeur) ;
+		$res = 1 + ($largeur > 0 ? floor( $length / $largeur) : 0) ;
 		$nb_lines += $res;
 	}
 	return $nb_lines;
@@ -328,7 +328,7 @@ function addCols( $tab )
 	$this->Line( $r1, $y1+6, $r1+$r2, $y1+6);
 	$colX = $r1;
 	$colonnes = $tab;
-	while ( list( $lib, $pos ) = each ($tab) )
+	foreach ( $tab as $lib => $pos )
 	{
 		$this->SetXY( $colX, $y1+2 );
 		$this->Cell( $pos, 1, $lib, 0, 0, "C");
@@ -344,7 +344,7 @@ function addLineFormat( $tab )
 {
 	global $format, $colonnes;
 	
-	while ( list( $lib, $pos ) = each ($colonnes) )
+	foreach ( $colonnes as $lib => $pos )
 	{
 		if ( isset( $tab["$lib"] ) )
 			$format[ $lib ] = $tab["$lib"];
@@ -357,7 +357,7 @@ function lineVert( $tab )
 
 	reset( $colonnes );
 	$maxSize=0;
-	while ( list( $lib, $pos ) = each ($colonnes) )
+	foreach ( $colonnes as $lib => $pos )
 	{
 		$texte = $tab[ $lib ];
 		$longCell  = $pos -2;
@@ -384,7 +384,7 @@ function addLine( $ligne, $tab )
 	$maxSize      = $ligne;
 
 	reset( $colonnes );
-	while ( list( $lib, $pos ) = each ($colonnes) )
+	foreach ( $colonnes as $lib => $pos )
 	{
 		$longCell  = $pos -2;
 		$texte     = $tab[ $lib ];
@@ -481,7 +481,7 @@ function addTVAs( $params, $tab_tva, $invoice )
 	
 	reset ($invoice);
 	$px = array();
-	while ( list( $k, $prod) = each( $invoice ) )
+	foreach ( $invoice as $k => $prod )
 	{
 		$tva = $prod["tva"];
 		@ $px[$tva] += $prod["qte"] * $prod["px_unit"];
@@ -494,7 +494,7 @@ function addTVAs( $params, $tab_tva, $invoice )
 	$y = 261;
 	reset ($px);
 	natsort( $px );
-	while ( list($code_tva, $articleHT) = each( $px ) )
+	foreach ( $px as $code_tva => $articleHT )
 	{
 		$tva = $tab_tva[$code_tva];
 		$this->SetXY(17, $y);

@@ -58,7 +58,7 @@
 				try{
 					$sql="SELECT cotes.idCotation, cotes.matrEleve, cotes.matrEnseignant, cotes.idCours, enseigner.idCours, cours.idCours, cotes.idEcole, cotes.PointPeriode1, cotes.PointPeriode2, cotes.PointPeriode3, cotes.PointPeriode4, cotes.PointExamen1, cotes.PointExamen2, cotes.PointSemestre1, cotes.PointSemestre2, cotes.etat, enseigner.maxPeriode, enseigner.maxExamen, cours.intitule 
 							FROM cotes INNER JOIN(enseigner INNER JOIN(cours)) 
-							ON (enseigner.idCours=cotes.idCours AND enseigner.idCours = cours.idCours) 
+							ON (enseigner.idCours=cotes.idCours AND enseigner.idCours = cours.idCours AND enseigner.idEcole = cotes.idEcole AND enseigner.idClasse = cotes.idClasse AND enseigner.anneeScolaire = cotes.anneeScolaire) 
 							WHERE cotes.matrEleve='".$matrEleve."' AND cotes.idEcole='".$idEcole."' GROUP BY cotes.idCours ORDER BY cours.intitule ASC ";
 					$rqt = $cnx->query($sql);
 					return $rqt;
@@ -76,7 +76,7 @@
 										cotes.PointExamen1, cotes.PointExamen2, cotes.PointSemestre1, cotes.PointSemestre2,  
 										enseigner.maxPeriode, enseigner.maxExamen
 							FROM cotes INNER JOIN(enseigner) 
-							ON (enseigner.idCours = cotes.idCours) 
+							ON (enseigner.idCours = cotes.idCours AND enseigner.idEcole = cotes.idEcole AND enseigner.idClasse = cotes.idClasse AND enseigner.anneeScolaire = cotes.anneeScolaire) 
 							WHERE cotes.matrEleve='".$matrEleve."' AND cotes.idEcole='".$idEcole."' AND enseigner.maxPeriode='".$maxPCours."' GROUP BY cotes.idCours";
 					$rqt = $cnx->query($sql);
 					return $rqt;
@@ -85,13 +85,17 @@
 				}
 			}
 			// Récupération des totaux cotes élève
-			function getTotaux($matrEleve,  $idEcole){
+			function getTotaux($matrEleve,  $idEcole, $anneeScolaire = null){
 				$cnx=connex();
 				try{
 					$sql="SELECT SUM(cotes.PointPeriode1) AS P1, SUM(cotes.PointPeriode2) AS P2, SUM(cotes.PointPeriode3) AS P3, SUM(cotes.PointPeriode4) AS P4, SUM(cotes.PointExamen1) AS EX1, SUM(cotes.PointExamen2) AS EX2 
 								FROM cotes 
-								WHERE cotes.matrEleve='".$matrEleve."' AND cotes.idEcole='".$idEcole."'";
-					$rqt = $cnx->query($sql);
+								WHERE cotes.matrEleve = :matr AND cotes.idEcole = :ecole"
+								.($anneeScolaire !== null ? " AND cotes.anneeScolaire = :annee" : "");
+					$rqt = $cnx->prepare($sql);
+					$params = array(':matr' => $matrEleve, ':ecole' => $idEcole);
+					if($anneeScolaire !== null) $params[':annee'] = $anneeScolaire;
+					$rqt->execute($params);
 					return $rqt;
 				}catch(PDOException $except){
 					echo"Erreur :".$except->getMessage();

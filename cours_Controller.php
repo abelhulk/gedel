@@ -111,7 +111,7 @@
 				$cnx=connex();
 				try{
 					$reponse="ok";
-					$rqt=$cnx->exec('insert into gdel.cours values(" ","'.$intitule.'")');
+					$rqt=$cnx->exec('insert into gdel.cours values(NULL,"'.$intitule.'")');
 					if($rqt){
 							return $reponse;
 						}else{
@@ -128,7 +128,7 @@
 				$cnx=connex();
 				try{
 					$reponse="ok";
-						$sql_exec='INSERT INTO gdel.enseigner VALUES(" ","'.$idEcole.'","'.$idClasse.'","'.$matrEnseignant.'","'.$idCours.'","'.$maxPeriode.'","'.$maxExamen.'","'.$anneescolaire.'")';
+						$sql_exec='INSERT INTO gdel.enseigner VALUES(NULL,"'.$idEcole.'","'.$idClasse.'","'.$matrEnseignant.'","'.$idCours.'","'.$maxPeriode.'","'.$maxExamen.'","'.$anneescolaire.'")';
 						$rqt_exec= $cnx->exec($sql_exec);
 
 						if($rqt_exec){

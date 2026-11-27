@@ -22,7 +22,6 @@
 	    <!-- DataTables JavaScript -->
     <script src="russell/js/plugins/dataTables/jquery.dataTables.js"></script>
     <script src="russell/js/plugins/dataTables/dataTables.bootstrap.js"></script>
-	<script src="bootstrap/js/tooltip.js"></script>
 
     <!-- Page-Level Demo Scripts - Tables - Use for reference -->
 

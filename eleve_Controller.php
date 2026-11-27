@@ -111,7 +111,7 @@
 				$cnx=connex();
 				try{
 					$reponse="ok";
-						$sql_exec='INSERT INTO gdel.eleves VALUES(" ","'.$nomEleve.'","'.$postnomEleve.'","'
+						$sql_exec='INSERT INTO gdel.eleves VALUES(NULL,"'.$nomEleve.'","'.$postnomEleve.'","'
 												.$prenomEleve.'","'.$sexeEleve.'","'.$lieuNaissEleve.'","'.$dateNaissEleve.'","'.$avatar.'","'.$adresse.'")';
 						$rqt_exec= $cnx->exec($sql_exec);
 						
@@ -139,7 +139,7 @@
 							$reponse = "Le matricule : <b>".$matrEleve. ", </b> est déjà pris par un autre l'élève. Essayez un autre svp ... ! ";
 							return $reponse;
 					}else{
-						$sql_exec='INSERT INTO gdel.inscrir VALUES(" ","'.$idEleve.'","'.$matrEleve.'","'.$idEcole.'","'.$idClasse.'","'.date('Y/m/d').'","'
+						$sql_exec='INSERT INTO gdel.inscrir VALUES(NULL,"'.$idEleve.'","'.$matrEleve.'","'.$idEcole.'","'.$idClasse.'","'.date('Y/m/d').'","'
 												.$anneeScolaire.'")';
 						$rqt_exec= $cnx->exec($sql_exec);
 						if($rqt_exec){

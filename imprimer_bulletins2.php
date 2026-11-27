@@ -1,4 +1,4 @@
-<?php header("Content-type: text/html; charset=utf-8"); ?>
+<?php require_once __DIR__ . '/garde_session.php'; ?><?php header("Content-type: text/html; charset=utf-8"); ?>
 <?php
 // (c) Hulk Nexus : ABELI KIMBILINGA Hulk
 // Création des bulletins des élèves

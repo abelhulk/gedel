@@ -1,4 +1,4 @@
-<?php 
+<?php require_once __DIR__ . '/../garde_session.php'; ?><?php 
 // including the config file
 include('../code.php');
 include("../responsable_Controller.php");

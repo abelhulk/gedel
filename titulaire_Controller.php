@@ -83,7 +83,7 @@
 							$rep = "Cette classe : <b>". getClasseById($idClasse) .", </b> a déjà un titulaire : <b>".getEnseignantByMatr($matrTitDeja)."</b> . Essayez un autre svp ... ! ";
 							return $rep;
 					}else{
-						$rqt=$cnx->exec('insert into gdel.titulaires values(" ","'.$matrEnseignant.'","'.$idClasse.'","'.$idEcole.'","'.$anneeScolaire.'")');
+						$rqt=$cnx->exec('insert into gdel.titulaires values(NULL,"'.$matrEnseignant.'","'.$idClasse.'","'.$idEcole.'","'.$anneeScolaire.'")');
 						return $rep;
 					}
 					
@@ -93,7 +93,7 @@
 						$rep="Impossible d'affecter ce titulaire dans cette classe";
 						return $rep;
 					}else{
-						$rqt=$cnx->exec('insert into gdel.titulaires values(" ","'.$matrEnseignant.'","'.$idClasse.'","'.$idEcole.'","'.$anneeScolaire.'")');
+						$rqt=$cnx->exec('insert into gdel.titulaires values(NULL,"'.$matrEnseignant.'","'.$idClasse.'","'.$idEcole.'","'.$anneeScolaire.'")');
 						return $rep;
 					}*/
 				}catch(PDOException $except){

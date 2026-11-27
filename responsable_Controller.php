@@ -37,7 +37,7 @@
 			function setResponsable($nom, $postnom, $prenom, $sexe, $fonction, $service, $grade, $dateD, $dateF, $login, $passe, $idEcole,$avatar){
 				$cnx=connex();
 				try{
-					$rqt=$cnx->exec('insert into gdel.responsables values(" ","'.$nom.'","'.$postnom.'","'
+					$rqt=$cnx->exec('insert into gdel.responsables values(NULL,"'.$nom.'","'.$postnom.'","'
 								.$prenom.'","'.$sexe.'","'.$fonction.'","'.$service.'","'.$grade.'","'.$dateD.'","'.$dateF.'","'.$login.'","'.$passe.'","'.$avatar.'","'.$idEcole.'")');
 					return $rqt;
 				}catch(PDOException $except){

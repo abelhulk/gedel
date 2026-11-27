@@ -1,7 +1,7 @@
-<?php
+<?php require_once __DIR__ . '/garde_session.php'; ?><?php
 // (c) Hulk Nexus : ABELI KIMBILINGA Hulk
 // Création des bulletins des élèves
-$idEleve=$_POST['eleve'];
+$idEleve = $_POST['eleve'] ?? ($_GET['matrEleve'] ?? '');
 require('bulletin/bulletin2.php');
 include("config.php");
 require('code.php');
@@ -24,7 +24,7 @@ $cnx=  connex();
 $ecole=getDesignationEcoleById($_SESSION['ecole']);
 $classe= getClasseById($_SESSION['classe']);
 $date=date('Y');
-$anneeScolaire=$date-1 ."-" .$date;
+$anneeScolaire = !empty($_SESSION['anneeEncours']) ? $_SESSION['anneeEncours'] : ($date-1 ."-" .$date);
 
 $pdf = new PDF_bulletin( 'P', 'mm', 'A4' );
 		
@@ -152,12 +152,18 @@ $pdf = new PDF_bulletin( 'P', 'mm', 'A4' );
 					$tot=$tatalCours->fetch();
 					$maxP=$tot['maxP'];
 					$maxEx=$tot['maxEx'];
-				$totaux=getTotaux($e['matrEleve'],  $_SESSION['ecole']);
+				$totaux=getTotaux($e['matrEleve'],  $_SESSION['ecole'], $_SESSION['anneeEncours']);
 				foreach($totaux as $tot){
 					$pourcentage=getPourcentage($e['matrEleve'],  $_SESSION['ecole'], $_SESSION['anneeEncours']);
 					foreach($pourcentage as $pourc){
-						$pdf->addLigneTot($pdf->getY()+5, "TOTAUX",$tot['P1'], $tot['P2'], $tot['EX1'], $tot['EX1'], $tot['P3'], $tot['P4'], $tot['EX2'], $tot['EX2'], $tot['EX2'],"");
-						$pdf->addLigneTot($pdf->getY()+9, "POURCENTAGE (%)",round($pourc['Pourc1']*100/$maxP,2), round($pourc['Pourc2']*100/$maxP,2), " ", round($pourc['PourcEX1']*100/$maxP,2), round($pourc['Pourc3']*100/$maxP,2), round($pourc['Pourc4']*100/$maxP,2), round($pourc['PourcEX1']*100/$maxP,2), " ", " ","");
+						// Totaux : semestre = 2 périodes + examen ; maxima tirés des cours de la classe
+						$s1 = ($tot['P1'] === null && $tot['P2'] === null && $tot['EX1'] === null) ? null : $tot['P1'] + $tot['P2'] + $tot['EX1'];
+						$s2 = ($tot['P3'] === null && $tot['P4'] === null && $tot['EX2'] === null) ? null : $tot['P3'] + $tot['P4'] + $tot['EX2'];
+						$tg = ($s1 === null && $s2 === null) ? null : $s1 + $s2;
+						$maxS = 2 * $maxP + $maxEx;
+						$pct = function($v, $max){ return ($v === null || !$max) ? '' : round($v * 100 / $max, 2); };
+						$pdf->addLigneTot($pdf->getY()+5, "TOTAUX", $tot['P1'], $tot['P2'], $tot['P3'], $tot['P4'], $tot['EX1'], $tot['EX2'], $s1, $s2, $tg, "");
+						$pdf->addLigneTot($pdf->getY()+9, "POURCENTAGE (%)", $pct($tot['P1'], $maxP), $pct($tot['P2'], $maxP), $pct($tot['P3'], $maxP), $pct($tot['P4'], $maxP), $pct($tot['EX1'], $maxEx), $pct($tot['EX2'], $maxEx), $pct($s1, $maxS), $pct($s2, $maxS), $pct($tg, 2 * $maxS), "");
 					}
 				}
 			

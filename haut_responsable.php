@@ -4,7 +4,7 @@ include("config.php");
 include("code.php");
 $active="administration";
 
-exigerConnexion(array('responsable','ecole'));
+exigerConnexion(isset($rolesAutorises) ? $rolesAutorises : array('responsable','ecole'));
 ?>
 
 <!DOCTYPE html>

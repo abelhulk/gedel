@@ -231,7 +231,7 @@ require_once __DIR__ . '/mysql_compat.php';
 							$reponse = "Cette école existe déjà : <b>". $designationEcole. ", </b> est déjà dans le système. Essayez un autre svp ... ! ";
 							return $reponse;
 					}else{
-						$sql_exec='INSERT INTO gdel.ecoles VALUES(" ","'.$designationEcole.'","'.$boitePostale.'","'
+						$sql_exec='INSERT INTO gdel.ecoles VALUES(NULL,"'.$designationEcole.'","'.$boitePostale.'","'
 												.$slogan.'","'.$coffesionReligieuse.'","'.$email.'","'.$phone.'","'.$avatar.'")';
 						$rqt_exec= $cnx->exec($sql_exec);
 
@@ -377,23 +377,20 @@ function updateDate($dbP1, $dbP2, $dbP3, $dbP4, $dbEx1, $dbEx2, $dfP1, $dfP2, $d
 	}
 	 
 	function setConfig($idEcole,$anneeEncours,$stylePolice,$formatBulletin){
-		$cnx=connex();
-				try{
-						$reponse="ok";
-						$sql_exec='INSERT INTO gdel.config VALUES(" ","'.$idEcole.'","'.$anneeEncours.'","'
-												.$stylePolice.'","'.$formatBulletin.'")';
-						$rqt_exec= $cnx->exec($sql_exec);
-
-						if($rqt_exec){
-							return $reponse;
-						}else{
-							$reponse = "Erreur : Contacter le concepteur : <br>";
-							return $reponse;
-						}	
-					return "Erreur d' Enregistrement";
-				}catch(PDOException $except){
-					echo"Erreur :".$except->getMessage();
-			}
+		try{
+			// Les dates de périodes restent à définir dans « Configurations ».
+			$rqt = connex()->prepare("INSERT INTO gdel.config (idEcole, anneeEncours, stylePolice, formatBulletin, periodeEncours,
+				dateDebutP1, dateFinP1, dateDebutP2, dateFinP2, dateDebutP3, dateFinP3, dateDebutP4, dateFinP4,
+				dateDebutEx1, dateFinEx1, dateDebutEx2, dateFinEx2)
+				VALUES (:idEcole, :annee, :police, :format, 'periode1',
+				'0000-00-00', '0000-00-00', '0000-00-00', '0000-00-00', '0000-00-00', '0000-00-00', '0000-00-00', '0000-00-00',
+				'0000-00-00', '0000-00-00', '0000-00-00', '0000-00-00')");
+			$rqt->execute(array(':idEcole' => $idEcole, ':annee' => $anneeEncours, ':police' => $stylePolice, ':format' => $formatBulletin));
+			return "ok";
+		}catch(PDOException $except){
+			error_log('GEDEL - setConfig : '.$except->getMessage());
+			return "Erreur : la configuration de l'école n'a pas pu être enregistrée";
+		}
 	}
 
 	function getConfig($id){

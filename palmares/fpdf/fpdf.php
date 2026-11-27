@@ -406,8 +406,23 @@ function SetTextColor($r, $g=null, $b=null)
 	$this->ColorFlag = ($this->FillColor!=$this->TextColor);
 }
 
+// GEDEL : les polices standard de FPDF attendent du Windows-1252.
+// Convertit le texte UTF-8 (base de données, fichiers PHP) ; sans effet sur un texte déjà converti.
+function _gedelEnc($s)
+{
+	$s = (string)$s;
+	if($s !== '' && preg_match('/[\x80-\xFF]/', $s) && mb_check_encoding($s, 'UTF-8'))
+	{
+		$c = @iconv('UTF-8', 'windows-1252//TRANSLIT', $s);
+		if($c !== false)
+			return $c;
+	}
+	return $s;
+}
+
 function GetStringWidth($s)
 {
+	$s = $this->_gedelEnc($s);
 	// Get width of a string in the current font
 	$s = (string)$s;
 	$cw = &$this->CurrentFont['cw'];
@@ -556,6 +571,7 @@ function Link($x, $y, $w, $h, $link)
 
 function Text($x, $y, $txt)
 {
+	$txt = $this->_gedelEnc($txt);
 	// Output a string
 	if(!isset($this->CurrentFont))
 		$this->Error('No font has been set');
@@ -575,6 +591,7 @@ function AcceptPageBreak()
 
 function Cell($w, $h=0, $txt='', $border=0, $ln=0, $align='', $fill=false, $link='')
 {
+	$txt = $this->_gedelEnc($txt);
 	// Output a cell
 	$k = $this->k;
 	if($this->y+$h>$this->PageBreakTrigger && !$this->InHeader && !$this->InFooter && $this->AcceptPageBreak())
@@ -655,6 +672,7 @@ function Cell($w, $h=0, $txt='', $border=0, $ln=0, $align='', $fill=false, $link
 
 function MultiCell($w, $h, $txt, $border=0, $align='J', $fill=false)
 {
+	$txt = $this->_gedelEnc($txt);
 	// Output text with automatic or explicit line breaks
 	if(!isset($this->CurrentFont))
 		$this->Error('No font has been set');
@@ -770,6 +788,7 @@ function MultiCell($w, $h, $txt, $border=0, $align='J', $fill=false)
 
 function Write($h, $txt, $link='')
 {
+	$txt = $this->_gedelEnc($txt);
 	// Output text in flowing mode
 	if(!isset($this->CurrentFont))
 		$this->Error('No font has been set');

@@ -1,9 +1,4 @@
 	<script src="bootstrap/js/jquery.js"></script>
-	<script src="bootstrap/js/popover.js"></script>
-	<script src="bootstrap/js/carousel.js"></script>
-	<script src="bootstrap/js/tooltip.js"></script>
-	<script src="bootstrap/js/tab.js"></script>
-	<script src="bootstrap/js/modal.js"></script>
 	<script src="bootstrap/js/bootstrap.min.js"></script>
 <script type="text/javascript">
 

@@ -47,7 +47,7 @@
 				$cnx=connex();
 				$rep="ok";
 				try{
-					$rqt=$cnx->exec('insert into gdel.classes values(" ","'.$intitule.'","'.$section.'")');
+					$rqt=$cnx->exec('insert into gdel.classes values(NULL,"'.$intitule.'","'.$section.'")');
 					return $rqt;
 				}catch(PDOException $except){
 					echo"Erreur :".$except->getMessage();
@@ -58,7 +58,7 @@
 				$cnx=connex();
 				$rep="ok";
 				try{
-					$rqt=$cnx->query('insert into gdel.appartenir values(" ","'.$idEcole.'","'.$idClasse.'","'.$anneeScolaire.'")');
+					$rqt=$cnx->query('insert into gdel.appartenir values(NULL,"'.$idEcole.'","'.$idClasse.'","'.$anneeScolaire.'")');
 					return $rqt;
 				}catch(PDOException $except){
 					echo"Erreur :".$except->getMessage();

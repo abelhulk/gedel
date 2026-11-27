@@ -175,17 +175,18 @@ include("formulaires.php");
 													</tr>	
 													<?php
 													}
+													if(!function_exists('gedelPct')){ function gedelPct($v, $max){ return ($v === null || empty($max)) ? '-' : round($v * 100 / $max, 2); } }
 													$pourcentage=getPourcentage($_GET['eleves'],  $_SESSION['ecole'], $_SESSION['anneeEncours']);
 													foreach($pourcentage as $pourc){
 													?>
 													<tr class="info">
 														<td style="text-align:right;" colspan="2"><b>Pourcentage :</b></td>
-														<td style="text-align:center;"><b><?php  echo round($pourc['Pourc1']*100/$maxP,2);?> %</b></td>
-														<td style="text-align:center;"><b><?php  echo round($pourc['Pourc2']*100/$maxP,2);?> %</b></td>
-														<td style="text-align:center;"><b><?php  echo round($pourc['PourcEX1']*100/$maxP,2);?> %</b></td>
-														<td style="text-align:center;"><b><?php  echo round($pourc['Pourc3']*100/$maxP,2);?> %</b></td>
-														<td style="text-align:center;"><b><?php  echo round($pourc['Pourc4']*100/$maxP,2);?> %</b></td>
-														<td style="text-align:center;"><b><?php  echo round($pourc['PourcEX2']*100/$maxP,2);?> %</b></td>
+														<td style="text-align:center;"><b><?php  echo gedelPct($pourc['Pourc1'], $maxP);?> %</b></td>
+														<td style="text-align:center;"><b><?php  echo gedelPct($pourc['Pourc2'], $maxP);?> %</b></td>
+														<td style="text-align:center;"><b><?php  echo gedelPct($pourc['PourcEX1'], $maxEx);?> %</b></td>
+														<td style="text-align:center;"><b><?php  echo gedelPct($pourc['Pourc3'], $maxP);?> %</b></td>
+														<td style="text-align:center;"><b><?php  echo gedelPct($pourc['Pourc4'], $maxP);?> %</b></td>
+														<td style="text-align:center;"><b><?php  echo gedelPct($pourc['PourcEX2'], $maxEx);?> %</b></td>
 													</tr>
 													<?php
 													}

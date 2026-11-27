@@ -3,6 +3,8 @@ $active="responsable";
 $tashe="titulaire";
 
 
+// Page aussi liée depuis les menus titulaire et enseignant
+$rolesAutorises = array("responsable", "ecole", "titulaire", "enseignant");
 include("haut_responsable.php");
 include("responsable_Controller.php");
 include("eleve_Controller.php");

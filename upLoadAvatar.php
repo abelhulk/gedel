@@ -1,4 +1,4 @@
-<?php 
+<?php require_once __DIR__ . '/garde_session.php'; ?><?php 
 require_once __DIR__ . '/mysql_compat.php';
     function uploadAvatar($image){
         $error = NULL;
